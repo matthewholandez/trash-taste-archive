@@ -17,7 +17,7 @@
 - The **YouTube API** is where we get video metadata (link, title, description, views, likes, comments, thumbnail, etc)
   - A sync job runs every Friday at 22:00 UTC via Vercel Cron (see [`vercel.json`](vercel.json))
 - Videos become entries in a Postgres database (**Supabase**)
-- Each episode is transcribed using **OpenAI Whisper** and transcripts are appended to the video entries as they become available
+- Episode transcripts are generated locally from YouTube auto-caption `json3` files fetched with **yt-dlp**, cleaned into readable timestamped paragraphs with **OpenRouter/Gemini**, and uploaded to Supabase.
 
 ## Setup
 
@@ -29,7 +29,13 @@ cp .env.example .env.local
 
 2. Create a Supabase project, create publishable/secret API keys in **Settings → API Keys**, and run the migrations in [`supabase/migrations/`](supabase/migrations/).
 
-3. Install dependencies and start the dev server:
+3. Install local transcript tooling:
+
+```bash
+brew install yt-dlp
+```
+
+4. Install dependencies and start the dev server:
 
 ```bash
 pnpm install
@@ -37,7 +43,7 @@ pnpm install
 pnpm dev
 ```
 
-4. Seed episodes from YouTube:
+5. Seed episodes from YouTube:
 
 ```bash
 curl -X POST http://localhost:3000/api/sync/episodes \
@@ -45,6 +51,14 @@ curl -X POST http://localhost:3000/api/sync/episodes \
 ```
 
 The same endpoint accepts GET (used by Vercel Cron) and POST (manual sync).
+
+6. Generate transcripts when needed:
+
+```bash
+pnpm transcripts:generate --include-complete --limit 20
+```
+
+Use `--fetch-only` to cache YouTube captions before spending OpenRouter credits, and `--dry-run` to inspect generated `captions/cache/<episode>/transcript.json` without uploading.
 
 ## Environment variables
 
@@ -56,3 +70,7 @@ The same endpoint accepts GET (used by Vercel Cron) and POST (manual sync).
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (`sb_publishable_...`) for page reads |
 | `SUPABASE_SECRET_KEY` | Supabase secret key (`sb_secret_...`) for sync writes |
 | `CRON_SECRET` | Protects `/api/sync/episodes` |
+| `OPENROUTER_API_KEY` | OpenRouter API key for transcript cleanup |
+| `OPENROUTER_MODEL` | Optional. Defaults to `google/gemini-3.5-flash`; cheaper alt: `google/gemini-3-flash-preview` |
+| `CAPTIONS_DIR` | Optional. Local caption/cache directory, defaults to `./captions` |
+| `TRANSCRIPTS_DIR` | Optional. Legacy local SRT directory for `pnpm transcripts:upload` |
