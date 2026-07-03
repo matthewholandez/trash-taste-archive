@@ -7,6 +7,7 @@ import {
   formatDuration,
   formatViewCount,
 } from "@/lib/format";
+import { parseGuests } from "@/lib/guests";
 import type { Episode } from "@/lib/types";
 
 type EpisodeDetailProps = {
@@ -14,6 +15,7 @@ type EpisodeDetailProps = {
 };
 
 export function EpisodeDetail({ episode }: EpisodeDetailProps) {
+  const { displayTitle, guests } = parseGuests(episode.title);
   const published = formatDate(episode.published_at);
   const duration = formatDuration(episode.duration_seconds);
   const views = formatViewCount(episode.view_count);
@@ -46,8 +48,15 @@ export function EpisodeDetail({ episode }: EpisodeDetailProps) {
         <p className="text-xs font-semibold tracking-[0.15em] text-brand-purple uppercase">
           Episode {episode.episode_number}
         </p>
+        {guests.length > 0 ? (
+          <p>
+            <span className="inline-flex w-fit rounded-sm bg-accent-neon-pink/15 px-2.5 py-1 text-xs font-semibold tracking-[0.2em] text-accent-neon-pink uppercase">
+              {guests.join(", ")}
+            </span>
+          </p>
+        ) : null}
         <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground uppercase sm:text-4xl">
-          {episode.title}
+          {displayTitle}
         </h1>
         <p className="font-mono text-sm text-muted">{meta}</p>
 
