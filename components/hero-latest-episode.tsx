@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isAwardsEpisode } from "@/lib/awards";
 import { formatDate, formatDuration } from "@/lib/format";
+import { parseGuests } from "@/lib/guests";
 import type { Episode } from "@/lib/types";
 import { EpisodeThumbnail } from "@/components/episode-thumbnail";
 import { YouTubeEmbed } from "@/components/youtube-embed";
@@ -12,6 +13,7 @@ type HeroLatestEpisodeProps = {
 
 export function HeroLatestEpisode({ episode }: HeroLatestEpisodeProps) {
   const isAwards = isAwardsEpisode(episode.title);
+  const { displayTitle, guests } = parseGuests(episode.title);
   const published = formatDate(episode.published_at);
   const duration = formatDuration(episode.duration_seconds);
   const meta = [
@@ -46,6 +48,13 @@ export function HeroLatestEpisode({ episode }: HeroLatestEpisodeProps) {
           >
             {isAwards ? "Latest awards episode" : "Latest episode"}
           </p>
+          {guests.length > 0 ? (
+            <p>
+              <span className="inline-flex w-fit rounded-sm bg-accent-neon-pink/15 px-2.5 py-1 text-xs font-semibold tracking-[0.2em] text-accent-neon-pink uppercase">
+                {guests.join(", ")}
+              </span>
+            </p>
+          ) : null}
           <h2
             className={[
               "font-display text-3xl leading-tight tracking-tight uppercase sm:text-4xl",
@@ -56,7 +65,7 @@ export function HeroLatestEpisode({ episode }: HeroLatestEpisodeProps) {
               href={`/episodes/${episode.episode_number}`}
               className="transition hover:text-brand-purple focus-visible:ring-2 focus-visible:ring-brand-purple/30 focus-visible:outline-none motion-reduce:transition-none"
             >
-              {episode.title}
+              {displayTitle}
             </Link>
           </h2>
           <p
@@ -78,7 +87,7 @@ export function HeroLatestEpisode({ episode }: HeroLatestEpisodeProps) {
             >
               <EpisodeThumbnail
                 src={episode.thumbnail_url}
-                alt={episode.title}
+                alt={displayTitle}
                 priority
               />
             </div>

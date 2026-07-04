@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isAwardsEpisode } from "@/lib/awards";
 import { formatDate, formatDuration } from "@/lib/format";
+import { parseGuests } from "@/lib/guests";
 import { getEpisodePalette } from "@/lib/palettes";
 import type { EpisodeListItem } from "@/lib/types";
 import { EpisodeThumbnail } from "@/components/episode-thumbnail";
@@ -13,6 +14,7 @@ type EpisodeCardProps = {
 
 export function EpisodeCard({ episode, index }: EpisodeCardProps) {
   const isAwards = isAwardsEpisode(episode.title);
+  const { displayTitle, guests } = parseGuests(episode.title);
   const palette = getEpisodePalette(index);
   const published = formatDate(episode.published_at);
   const duration = formatDuration(episode.duration_seconds);
@@ -41,7 +43,7 @@ export function EpisodeCard({ episode, index }: EpisodeCardProps) {
           {episode.thumbnail_url ? (
             <EpisodeThumbnail
               src={episode.thumbnail_url}
-              alt={episode.title}
+              alt={displayTitle}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
@@ -70,13 +72,19 @@ export function EpisodeCard({ episode, index }: EpisodeCardProps) {
             </span>
           ) : null}
 
+          {guests.length > 0 ? (
+            <span className="inline-flex w-fit rounded-sm bg-accent-neon-pink/15 px-2 py-0.5 text-[10px] font-semibold tracking-[0.2em] text-accent-neon-pink uppercase">
+              {guests.join(", ")}
+            </span>
+          ) : null}
+
           <h3
             className={[
               "font-display text-lg leading-snug tracking-tight uppercase",
               isAwards ? "text-awards-gold-light" : "text-foreground",
             ].join(" ")}
           >
-            {episode.title}
+            {displayTitle}
           </h3>
 
           {meta ? (
