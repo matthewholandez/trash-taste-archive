@@ -21,6 +21,21 @@ assert(
   "Expected cleaned title",
 );
 
+// Episode 77 uses "Trash Taste Episode #<n>" instead of "Trash Taste #<n>".
+const episodeVariant = parseYouTubeEpisodeTitle(
+  "Why We Started Trash Taste | Trash Taste Episode #77",
+  "ep77id",
+  "2021-08-08T20:00:00Z",
+  null,
+);
+
+assert(episodeVariant !== null, "Expected 'Episode #' variant to parse");
+assert(episodeVariant!.episode_number === 77, "Expected episode number 77");
+assert(
+  episodeVariant!.title === "Why We Started Trash Taste",
+  "Expected cleaned title for 'Episode #' variant",
+);
+
 const discarded = parseYouTubeEpisodeTitle(
   "Trash Taste Live at Anime Expo",
   "xyz789",

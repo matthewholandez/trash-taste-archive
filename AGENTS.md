@@ -44,10 +44,12 @@ This project uses Supabase's **new publishable/secret keys**, not legacy `anon`/
 
 ## Transcripts
 
-Episode transcripts come from local `transcripts/<episode_number>.srt` files (uploaded via CLI), **not** any API.
+Episode transcripts are generated locally from YouTube auto-caption `json3` files fetched with `yt-dlp`, because the YouTube Data API cannot download third-party captions and YouTube blocks many datacenter IPs. Run `pnpm transcripts:generate` to fetch captions, clean them through OpenRouter/Gemini, cache resumable artifacts under `captions/`, and upload the same `TranscriptLine[]` shape to the existing `episodes.transcript` jsonb column. Keep `scripts/upload-transcripts.ts` and `scripts/transcripts/download-trash-taste-audio.py` for old local SRT/audio artifacts until the caption backfill is verified.
 
 ## Commands
 
 - `pnpm dev` / `pnpm build` / `pnpm start` — Next.js dev/build/serve.
 - `pnpm lint` — ESLint.
 - `pnpm test:parse` — runs the title-parser smoke test (`scripts/smoke-parse.ts` via `tsx`).
+- `pnpm test:captions` — runs the caption parser/paragraph smoke test (`scripts/smoke-captions.ts` via `tsx`).
+- `pnpm transcripts:generate` — fetches YouTube json3 auto-captions, cleans them with OpenRouter/Gemini, and uploads transcript paragraphs.

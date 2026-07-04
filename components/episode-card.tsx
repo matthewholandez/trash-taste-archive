@@ -73,9 +73,19 @@ export function EpisodeCard({ episode, index }: EpisodeCardProps) {
           ) : null}
 
           {guests.length > 0 ? (
-            <span className="inline-flex w-fit rounded-sm bg-accent-neon-pink/15 px-2 py-0.5 text-[10px] font-semibold tracking-[0.2em] text-accent-neon-pink uppercase">
-              {guests.join(", ")}
-            </span>
+            <div
+              className="inline-flex w-fit -skew-x-12 self-start bg-brand-purple py-1.5 pr-3.5 pl-[11px] shadow-[0_4px_12px_rgba(93,38,137,0.28)]"
+              style={{ borderLeft: `4px solid ${palette.accent}` }}
+            >
+              <span className="inline-flex skew-x-12 items-center gap-[9px]">
+                <span className="text-[9px] font-bold tracking-[0.22em] text-white/[0.62] uppercase">
+                  With
+                </span>
+                <span className="font-display text-[13px] tracking-[0.02em] text-foreground-on-purple uppercase">
+                  {guests.join(", ")}
+                </span>
+              </span>
+            </div>
           ) : null}
 
           <h3

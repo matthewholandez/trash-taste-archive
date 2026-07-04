@@ -1,0 +1,92 @@
+/* Design-runtime stylesheet for the Trash Taste app components.
+   Mirrors app/globals.css, but adds the brand fonts that next/font injects
+   at runtime in-app (via the --font-* CSS variables) so components render
+   styled inside claude.ai/design. Compiled by the Tailwind v4 CLI into
+   .design-sync/compiled.css, which the converter ships as _ds_bundle.css. */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* Scan the app for the utility classes actually used so they get generated. */
+@source "../components/**/*.{tsx,ts}";
+@source "../app/**/*.{tsx,ts}";
+@source "../lib/**/*.{ts,tsx}";
+
+:root {
+  --brand-purple: #5d2689;
+  --brand-purple-dark: #4a1f6e;
+  --brand-purple-light: #7b3faf;
+  --background: #ffffff;
+  --surface: #f5f3f7;
+  --foreground: #1a1a1a;
+  --foreground-on-purple: #ffffff;
+  --muted: #6b6570;
+  --border: #e4dfea;
+  --accent-neon-yellow: #ffd23f;
+  --accent-neon-pink: #ff4d8d;
+  --accent-neon-blue: #4dc4ff;
+  --awards-black: #0d0d0d;
+  --awards-gold: #c9a227;
+  --awards-gold-light: #e8c547;
+  --awards-gold-muted: #8f7420;
+  /* In-app these come from next/font; here they map to the shipped webfonts. */
+  --font-ibm-plex-sans: "IBM Plex Sans";
+  --font-archivo-black: "Archivo Black";
+}
+
+@theme inline {
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-dark: var(--brand-purple-dark);
+  --color-brand-purple-light: var(--brand-purple-light);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-on-purple: var(--foreground-on-purple);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent-neon-yellow: var(--accent-neon-yellow);
+  --color-accent-neon-pink: var(--accent-neon-pink);
+  --color-accent-neon-blue: var(--accent-neon-blue);
+  --color-awards-black: var(--awards-black);
+  --color-awards-gold: var(--awards-gold);
+  --color-awards-gold-light: var(--awards-gold-light);
+  --color-awards-gold-muted: var(--awards-gold-muted);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-display: var(--font-archivo-black);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ibm-plex-sans), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-archivo-black), sans-serif;
+}
+
+.slant-accent {
+  transform: skewX(-12deg);
+}
+
+.slant-accent > * {
+  transform: skewX(12deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes slant-enter {
+    from {
+      opacity: 0;
+      transform: skewX(-12deg) translateX(-1rem);
+    }
+    to {
+      opacity: 1;
+      transform: skewX(-12deg) translateX(0);
+    }
+  }
+
+  .slant-accent-animate {
+    animation: slant-enter 0.6s ease-out both;
+  }
+}

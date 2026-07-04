@@ -1,3 +1,4 @@
+import { mirrorEpisodeThumbnails } from "@/lib/blob/thumbnails";
 import { createSecretSupabaseClient } from "@/lib/supabase/server";
 import type { SyncResult } from "@/lib/types";
 import { fetchTrashTasteEpisodesFromYouTube } from "@/lib/youtube/client";
@@ -7,17 +8,19 @@ export async function syncEpisodesFromYouTube(): Promise<SyncResult> {
 
   const { data: existingRows, error: existingError } = await supabase
     .from("episodes")
-    .select("youtube_id, duration_seconds");
+    .select("youtube_id, duration_seconds, thumbnail_url");
 
   if (existingError) {
     throw new Error(existingError.message);
   }
 
   const existingDurations = new Map<string, number>();
+  const existingThumbnails = new Map<string, string | null>();
   for (const row of existingRows ?? []) {
     if (row.duration_seconds != null) {
       existingDurations.set(row.youtube_id, row.duration_seconds);
     }
+    existingThumbnails.set(row.youtube_id, row.thumbnail_url);
   }
 
   const { episodes, discarded } =
@@ -30,12 +33,20 @@ export async function syncEpisodesFromYouTube(): Promise<SyncResult> {
   const now = new Date().toISOString();
   const existingIds = new Set((existingRows ?? []).map((row) => row.youtube_id));
 
+  // Mirror YouTube CDN thumbnails into Vercel Blob so images are self-hosted
+  // rather than hotlinked. Already-mirrored episodes are skipped inside.
+  const mirroredThumbnails = await mirrorEpisodeThumbnails(
+    episodes,
+    existingThumbnails,
+  );
+
   const rows = episodes.map((episode) => ({
     episode_number: episode.episode_number,
     title: episode.title,
     youtube_id: episode.youtube_id,
     youtube_url: episode.youtube_url,
-    thumbnail_url: episode.thumbnail_url,
+    thumbnail_url:
+      mirroredThumbnails.get(episode.youtube_id) ?? episode.thumbnail_url,
     published_at: episode.published_at,
     duration_seconds: episode.duration_seconds,
     summary: episode.summary,
