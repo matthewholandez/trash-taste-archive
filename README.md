@@ -1,25 +1,28 @@
 <div align="center">
-<h1>Trash Taste App</h1>
+<img src="public/trash-taste-archive-logo.png">
 <p>Community-made web app for the <a href="https://www.youtube.com/@TrashTaste">Trash Taste podcast.</a></p>
+<p><strong>⚠️ Almost everything is currently a work in progress.</strong></p>
 </div>
-
-⚠️ **Almost everything is currently a work in progress.**
 
 ## Features
 
-- **See every episode (and summaries of each) at a glance.**
-- **Want to read along?** Get full episode transcripts.
-- **Forget which episode the boys talked about [X]?** Search in natural language to find what you're looking for. [WIP]
-- **Nerd?** Stats. Lots of them. [WIP]
+- [x] See every episode at a glance
+- [x] Get full episode transcripts
+- [ ] Auto-generated episode summaries
+- [x] Forget which episode the boys talked about (x)? Search in natural language to find what you're looking for
+- [ ] Stats for nerds
+- [ ] API for even bigger nerds
 
 ## How it works
 
-- The **YouTube API** is where we get video metadata (link, title, description, views, likes, comments, thumbnail, etc)
-  - A sync job runs every Friday at 22:00 UTC via Vercel Cron (see [`vercel.json`](vercel.json))
-- Videos become entries in a Postgres database (**Supabase**)
-- Episode transcripts are generated locally from YouTube auto-caption `json3` files fetched with **yt-dlp**, cleaned into readable timestamped paragraphs with **OpenRouter/Gemini**, and uploaded to Supabase.
+- Fetch video metadata (URL, title, description, views, likes, comments, thumbnail) from the YouTube API
+  - Every Friday at 22:00 UTC to coincide with the regular upload schedule
+- Videos become entries in Postgres (Supabase)
+- Episode transcripts generated from YouTube auto-captions, cleaned with Gemini, and appended to Supabase
 
-## Setup
+The web app is Next.js/Tailwind.
+
+## Self-host
 
 1. Copy `.env.example` to `.env.local` and fill in the values:
 

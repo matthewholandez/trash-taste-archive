@@ -14,13 +14,10 @@ package-lock.json
 # testing
 /coverage
 
-<<<<<<< HEAD
 # transcriptions
 transcripts/
 /captions/
 
-=======
->>>>>>> origin/main
 # next.js
 /.next/
 /out/
@@ -55,6 +52,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.design-sync/
 .ds-sync/
 ds-bundle/
 .design-sync/.cache/
