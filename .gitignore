@@ -14,9 +14,6 @@ package-lock.json
 # testing
 /coverage
 
-# transcriptions
-transcripts/
-
 # next.js
 /.next/
 /out/
@@ -31,6 +28,9 @@ transcripts/
 
 # transcripts
 /transcripts/
+
+# downloaded episode audio (scripts/transcripts/download-trash-taste-audio.py)
+/audio/
 
 # debug
 npm-debug.log*
