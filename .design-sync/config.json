@@ -1,0 +1,20 @@
+{
+  "projectId": "3c357db3-ec1c-4e5c-b8b9-d6dc7e1e69b7",
+  "shape": "package",
+  "pkg": "trash-taste",
+  "globalName": "TrashTaste",
+  "srcDir": "components",
+  "tsconfig": ".design-sync/tsconfig.shim.json",
+  "cssEntry": ".design-sync/compiled.css",
+  "dtsPropsFor": {
+    "EpisodeCard": "episode: { id: string; episode_number: number; title: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null }; index: number;",
+    "EpisodeArchive": "episodes: { id: string; episode_number: number; title: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null }[];",
+    "EpisodeDetail": "episode: { id: string; episode_number: number; title: string; youtube_id: string; youtube_url: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null; summary: string | null; tags: string[]; view_count: number | null; chapters: { time: string; seconds: number; label: string; blurb?: string }[]; transcript: { time: string; seconds: number; text: string }[]; transcription_status: \"none\" | \"pending\" | \"complete\"; created_at: string; updated_at: string };",
+    "EpisodePlayer": "episode: { id: string; episode_number: number; title: string; youtube_id: string; youtube_url: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null; summary: string | null; tags: string[]; view_count: number | null; chapters: { time: string; seconds: number; label: string; blurb?: string }[]; transcript: { time: string; seconds: number; text: string }[]; transcription_status: \"none\" | \"pending\" | \"complete\"; created_at: string; updated_at: string };",
+    "EpisodeReader": "episode: { id: string; episode_number: number; title: string; youtube_id: string; youtube_url: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null; summary: string | null; tags: string[]; view_count: number | null; chapters: { time: string; seconds: number; label: string; blurb?: string }[]; transcript: { time: string; seconds: number; text: string }[]; transcription_status: \"none\" | \"pending\" | \"complete\"; created_at: string; updated_at: string };",
+    "HeroLatestEpisode": "episode: { id: string; episode_number: number; title: string; youtube_id: string; youtube_url: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null; summary: string | null; tags: string[]; view_count: number | null; chapters: { time: string; seconds: number; label: string; blurb?: string }[]; transcript: { time: string; seconds: number; text: string }[]; transcription_status: \"none\" | \"pending\" | \"complete\"; created_at: string; updated_at: string };",
+    "EpisodeActions": "episode: { id: string; episode_number: number; title: string; youtube_id: string; youtube_url: string; thumbnail_url: string | null; published_at: string | null; duration_seconds: number | null; summary: string | null; tags: string[]; view_count: number | null; chapters: { time: string; seconds: number; label: string; blurb?: string }[]; transcript: { time: string; seconds: number; text: string }[]; transcription_status: \"none\" | \"pending\" | \"complete\"; created_at: string; updated_at: string }; transcriptText: string;",
+    "EmptyState": "title: string; description: string;",
+    "EpisodeThumbnail": "src: string; alt: string; sizes?: string; priority?: boolean; className?: string;"
+  }
+}
