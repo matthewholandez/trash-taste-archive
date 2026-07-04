@@ -1,6 +1,9 @@
 import type { ParsedYouTubeEpisodeBase } from "@/lib/types";
 
-const EPISODE_MARKER = "Trash Taste #";
+// Episodes are normally "... | Trash Taste #<n>", but some are labelled
+// "... | Trash Taste Episode #<n>" (e.g. episode 77), so allow an optional
+// "Episode " between the show name and the number.
+const EPISODE_NUMBER_PATTERN = /Trash Taste (?:Episode )?#(\d+)/;
 
 export function parseYouTubeEpisodeTitle(
   rawTitle: string,
@@ -8,11 +11,7 @@ export function parseYouTubeEpisodeTitle(
   publishedAt: string,
   thumbnailUrl: string | null,
 ): ParsedYouTubeEpisodeBase | null {
-  if (!rawTitle.includes(EPISODE_MARKER)) {
-    return null;
-  }
-
-  const match = rawTitle.match(/Trash Taste #(\d+)/);
+  const match = rawTitle.match(EPISODE_NUMBER_PATTERN);
   if (!match) {
     return null;
   }

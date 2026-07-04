@@ -43,14 +43,13 @@ pnpm install
 pnpm dev
 ```
 
-5. Seed episodes from YouTube:
+5. Seed episodes from YouTube (dev server must be running):
 
 ```bash
-curl -X POST http://localhost:3000/api/sync/episodes \
-  -H "Authorization: Bearer $CRON_SECRET"
+pnpm sync:episodes
 ```
 
-The same endpoint accepts GET (used by Vercel Cron) and POST (manual sync).
+This POSTs to `/api/sync/episodes` using `CRON_SECRET` from `.env.local`. The same endpoint accepts GET (used by Vercel Cron) and POST (manual sync); it targets `NEXT_PUBLIC_SITE_URL`/`VERCEL_URL` if set, otherwise `http://localhost:3000`.
 
 6. Generate transcripts when needed:
 
@@ -59,6 +58,22 @@ pnpm transcripts:generate --include-complete --limit 20
 ```
 
 Use `--fetch-only` to cache YouTube captions before spending OpenRouter credits, and `--dry-run` to inspect generated `captions/cache/<episode>/transcript.json` without uploading.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Start the Next.js dev server |
+| `pnpm dev:clean` | Remove `.next` and start the dev server (clears stale cache) |
+| `pnpm build` | Production build |
+| `pnpm start` | Serve the production build (run `pnpm build` first) |
+| `pnpm lint` | Run ESLint |
+| `pnpm sync:episodes` | Trigger a manual episode sync from YouTube against the running server |
+| `pnpm transcripts:generate` | Fetch YouTube `json3` captions, clean them with OpenRouter/Gemini, and upload transcripts. Flags: `--force`, `--include-complete`, `--fetch-only`, `--dry-run`, `--limit <n>`, `--concurrency <n>`, `--dir <path>` |
+| `pnpm transcripts:upload` | Upload legacy local SRT transcripts from `TRANSCRIPTS_DIR` |
+| `pnpm cache:revalidate` | Revalidate the `episodes` cache tag on the running server |
+| `pnpm test:parse` | Title-parser smoke test |
+| `pnpm test:captions` | Caption parser/paragraph smoke test |
 
 ## Environment variables
 

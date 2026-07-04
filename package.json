@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "sync:episodes": "tsx scripts/sync-episodes.ts",
     "test:parse": "tsx scripts/smoke-parse.ts",
     "test:captions": "tsx scripts/smoke-captions.ts",
     "transcripts:generate": "tsx scripts/generate-transcripts.ts",
