@@ -13,6 +13,22 @@ export function formatDuration(seconds: number | null): string | null {
   return `${minutes}m`;
 }
 
+export function formatTotalWatchTime(seconds: number | null): string | null {
+  if (seconds == null || seconds <= 0) {
+    return null;
+  }
+
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+
+  if (days > 0) {
+    return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+  }
+
+  const minutes = Math.floor((seconds % 3600) / 60);
+  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+}
+
 export function formatViewCount(count: number | null): string | null {
   if (count == null || count < 0) {
     return null;

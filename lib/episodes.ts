@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { readEpisodeStats, type EpisodeStats } from "@/lib/blob/stats";
 import { createPublishableSupabaseClient } from "@/lib/supabase/server";
 import type { Episode, EpisodeListItem } from "@/lib/types";
 
@@ -57,6 +58,14 @@ export async function getLatestEpisode(): Promise<Episode | null> {
   }
 
   return data ? withEmptyTranscript(data) : null;
+}
+
+export async function getEpisodeStats(): Promise<EpisodeStats | null> {
+  "use cache";
+  cacheTag("episodes");
+  cacheLife("episodes");
+
+  return readEpisodeStats();
 }
 
 export async function getEpisode(episodeNumber: number): Promise<Episode | null> {
