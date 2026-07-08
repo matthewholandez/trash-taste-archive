@@ -1,21 +1,29 @@
 import { Suspense } from "react";
 import { EmptyState } from "@/components/empty-state";
+import { EpisodeStatsBar } from "@/components/episode-stats-bar";
 import { SiteShell } from "@/components/site-shell";
 import { EpisodeArchive } from "@/components/episode-archive";
 import { HeroLatestEpisode } from "@/components/hero-latest-episode";
-import { getEpisodes, getLatestEpisode } from "@/lib/episodes";
+import { getEpisodes, getEpisodeStats, getLatestEpisode } from "@/lib/episodes";
+import type { EpisodeStats } from "@/lib/blob/stats";
 import type { Episode, EpisodeListItem } from "@/lib/types";
 
 type PageContent =
-  | { kind: "ready"; latestEpisode: Episode; episodes: EpisodeListItem[] }
+  | {
+      kind: "ready";
+      latestEpisode: Episode;
+      episodes: EpisodeListItem[];
+      stats: EpisodeStats | null;
+    }
   | { kind: "empty" }
   | { kind: "error"; message: string };
 
 async function loadPageContent(): Promise<PageContent> {
   try {
-    const [episodes, latestEpisode] = await Promise.all([
+    const [episodes, latestEpisode, stats] = await Promise.all([
       getEpisodes(),
       getLatestEpisode(),
+      getEpisodeStats(),
     ]);
 
     if (episodes.length === 0 || !latestEpisode) {
@@ -26,6 +34,7 @@ async function loadPageContent(): Promise<PageContent> {
       kind: "ready",
       latestEpisode,
       episodes,
+      stats,
     };
   } catch (error) {
     return {
@@ -65,6 +74,7 @@ async function HomeContent() {
 
   return (
     <>
+      <EpisodeStatsBar stats={content.stats} />
       <HeroLatestEpisode episode={content.latestEpisode} />
       <EpisodeArchive episodes={content.episodes} />
     </>

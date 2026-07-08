@@ -9,7 +9,7 @@
 - [x] See every episode at a glance
 - [x] Get full episode transcripts
 - [ ] Auto-generated episode summaries
-- [x] Forget which episode the boys talked about (x)? Search in natural language to find what you're looking for
+- [ ] Forget which episode the boys talked about (x)? Search in natural language to find what you're looking for
 - [ ] Stats for nerds
 - [ ] API for even bigger nerds
 
@@ -30,15 +30,15 @@ The web app is Next.js/Tailwind.
 cp .env.example .env.local
 ```
 
-2. Create a Supabase project, create publishable/secret API keys in **Settings → API Keys**, and run the migrations in [`supabase/migrations/`](supabase/migrations/).
+1. Create a Supabase project, create publishable/secret API keys in **Settings → API Keys**, and run the migrations in [`supabase/migrations/`](supabase/migrations/).
 
-3. Install local transcript tooling:
+2. Install local transcript tooling:
 
 ```bash
 brew install yt-dlp
 ```
 
-4. Install dependencies and start the dev server:
+1. Install dependencies and start the dev server:
 
 ```bash
 pnpm install
@@ -46,7 +46,7 @@ pnpm install
 pnpm dev
 ```
 
-5. Seed episodes from YouTube (dev server must be running):
+1. Seed episodes from YouTube (dev server must be running):
 
 ```bash
 pnpm sync:episodes
@@ -54,7 +54,7 @@ pnpm sync:episodes
 
 This POSTs to `/api/sync/episodes` using `CRON_SECRET` from `.env.local`. The same endpoint accepts GET (used by Vercel Cron) and POST (manual sync); it targets `NEXT_PUBLIC_SITE_URL`/`VERCEL_URL` if set, otherwise `http://localhost:3000`.
 
-6. Generate transcripts when needed:
+1. Generate transcripts when needed:
 
 ```bash
 pnpm transcripts:generate --include-complete --limit 20
